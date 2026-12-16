@@ -1,1 +1,306 @@
-Il n'y a rien içi pendant ce temps (texte filler pour éviter les crashs du compilateur lualatex)
+\section{Énoncés des exercices}
+\subsection{Sous-espaces vectoriels}
+
+\begin{exercice}[Exercice 55 Analyse]
+Soit $a$ un nombre complexe.\\
+On note $E$ l'ensemble des suites à valeurs complexes telles que :
+\[
+  \forall n\in\N,\quad u_{n+2}=2au_{n+1}+4(ia-1)u_n \quad \text{avec } (u_0,u_1)\in \C^2
+\]
+\begin{enumerate}
+  \item
+  \begin{enumerate}
+    \item Prouver que $E$ est un sous-espace vectoriel de l'ensemble des suites à valeurs complexes.
+    \item Déterminer, en le justifiant, la dimension de $E$.
+  \end{enumerate}
+
+  \item
+  Dans cette question, on considère la suite de $E$ définie par : $u_0=1$ et $u_1=1$.\\
+  Exprimer, pour tout entier naturel $n$, le nombre complexe $u_n$ en fonction de $n$.\\
+  \emph{Indication : discuter suivant les valeurs de $a$.}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}
+On suppose que $E_1, \dots, E_n$ sont des $\K$-espaces vectoriels de dimension finie et que $u_0, \dots, u_n$ sont des applications linéaires telles que :
+\[
+  u_0 : \{0\} \to E_1,\quad u_1 : E_1 \to E_2,\quad \dots,\quad u_{n-1} : E_{n-1} \to E_n,\quad u_n : E_n \to \{0\}.
+\]
+On suppose de plus que pour tout $i$, $\operatorname{Im} u_{i-1} = \Ker u_i$.\\
+Montrer que :
+\[
+  \sum_{i=1}^n (-1)^i \dim E_i = 0.
+\]
+\end{exercice}
+
+\begin{exercice}
+Soit $E$ le $\R$-espace vectoriel des fonctions $\mathscr{C}^{\infty}$ $1$-périodiques sur $\R$.
+\begin{enumerate}
+  \item On pose $D$ le sous-espace vectoriel des fonctions constantes et $H$ le sous-espace vectoriel des fonctions de $E$ d'intégrale nulle sur $[0,1]$.
+
+  Montrer que ce sont des sous-espaces vectoriels supplémentaires de $E$.
+  \item Déterminer le noyau et l'image de l'endomorphisme de $E$ $\varphi : f \mapsto f'$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}
+Soient $a_1 < a_2 < a_3$ trois réels.\\
+On note pour $i \in \{1,2,3\}$,
+\[
+  E_i = \bigl\{f \in \mathscr{C}^2(\R,\R) \,\big|\, f'' = a_i f\bigr\}.
+\]
+Montrer que la somme $E_1 + E_2 + E_3$ est directe.
+\end{exercice}
+
+\begin{exercice}
+Soit $E$ un $\K$-espace vectoriel de dimension finie, et $F$ et $G$ deux sous-espaces vectoriels de même dimension.
+\begin{enumerate}
+  \item Montrer l'existence de sous-espaces $F_1$ et $G_1$ de même dimension et d'intersection nulle tels que
+  \[
+    F = (F \cap G) \oplus F_1 \quad \text{et} \quad G = (F \cap G) \oplus G_1.
+  \]
+
+  \item Montrer l'existence d'un sous-espace $H$ tel que $F_1 \oplus H = F_1 \oplus G_1$ et $G_1 \oplus H = F_1 \oplus G_1$.
+
+  \item Démontrer l'existence d'un sous-espace vectoriel $P$ tel que :
+  \[
+    E = F \oplus P = G \oplus P.
+  \]
+\end{enumerate}
+\end{exercice}
+
+\subsection{Applications linéaires et matrices}
+
+\begin{exercice}[Exercice 60 Algèbre]
+Soit la matrice
+\[
+  A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}
+\]
+et $f$ l'endomorphisme de $\mathcal{M}_2(\R)$ défini par : $f(M) = AM$.
+\begin{enumerate}
+  \item Déterminer une base de $\Ker f$.
+  \item $f$ est-il surjectif ?
+  \item Déterminer une base de $\operatorname{Im} f$.
+  \item A-t-on $\mathcal{M}_2(\R) = \Ker f \oplus \operatorname{Im} f$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 64 Algèbre]
+Soit $f$ un endomorphisme d'un espace vectoriel $E$ de dimension $n$.
+\begin{enumerate}
+  \item Démontrer que : $E = \operatorname{Im} f \oplus \Ker f \implies \operatorname{Im} f = \operatorname{Im} f^2$.
+  \item
+  \begin{enumerate}
+    \item Démontrer que : $\operatorname{Im} f = \operatorname{Im} f^2 \iff \Ker f = \Ker f^2$.
+    \item Démontrer que : $\operatorname{Im} f = \operatorname{Im} f^2 \implies E = \operatorname{Im} f \oplus \Ker f$.
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 71 Algèbre]
+Soit $p$ la projection vectorielle de $\R^3$ sur le plan $P$ d'équation $x + y + z = 0$, parallèlement à la droite $D$ d'équation $\dfrac{x}{1} = \dfrac{y}{2} = \dfrac{z}{3}$.
+\begin{enumerate}
+  \item Vérifier que $\R^3 = P \oplus D$.
+  \item Soit $u = (x,y,z) \in \R^3$.\\
+  Déterminer $p(u)$ et donner la matrice de $p$ dans la base canonique de $\R^3$.
+  \item Déterminer une base de $\R^3$ dans laquelle la matrice de $p$ est diagonale.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 90 Algèbre]
+$\K$ désigne le corps des réels ou celui des complexes.\\
+Soient $a_1, a_2, a_3$ trois scalaires distincts donnés de $\K$.
+\begin{enumerate}
+  \item Montrer que
+  \[
+    \Phi :
+    \begin{cases}
+      \K_2[X] \to \K^3 \\
+      P \mapsto \bigl(P(a_1), P(a_2), P(a_3)\bigr)
+    \end{cases}
+  \]
+  est un isomorphisme d'espaces vectoriels.
+
+  \item On note $(e_1, e_2, e_3)$ la base canonique de $\K^3$ et on pose, pour tout $k \in \{1,2,3\}$, $L_k = \Phi^{-1}(e_k)$.
+  \begin{enumerate}
+    \item Justifier que $(L_1, L_2, L_3)$ est une base de $\K_2[X]$.
+    \item Exprimer les polynômes $L_1$, $L_2$ et $L_3$ en fonction de $a_1$, $a_2$ et $a_3$.
+  \end{enumerate}
+
+  \item Soit $P \in \K_2[X]$. Déterminer les coordonnées de $P$ dans la base $(L_1, L_2, L_3)$.
+
+  \item \textbf{Application :} On se place dans $\R^2$ muni d'un repère orthonormé et on considère les trois points $A(0,1)$, $B(1,3)$ et $C(2,1)$.\\
+  Déterminer une fonction polynomiale de degré $2$ dont la courbe passe par les points $A$, $B$ et $C$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 87 Algèbre]
+Soient $a_0, a_1, \dots, a_n$ $n+1$ réels deux à deux distincts.
+\begin{enumerate}
+  \item Montrer que si $b_0, b_1, \dots, b_n$ sont $n+1$ réels quelconques, alors il existe un unique polynôme $P$ vérifiant
+  \[
+    \deg P \leqslant n \quad \text{et} \quad \forall i \in \{0,\dots,n\},\ P(a_i) = b_i.
+  \]
+
+  \item Soit $k \in \{0,\dots,n\}$.\\
+  Expliciter ce polynôme $P$, que l'on notera $L_k$, lorsque :
+  \[
+    \forall i \in \{0,\dots,n\},\quad
+    b_i =
+    \begin{cases}
+      0 & \text{si } i \neq k, \\
+      1 & \text{si } i = k.
+    \end{cases}
+  \]
+
+  \item Prouver que pour tout $p \in \{0,\dots,n\}$,
+  \[
+    \sum_{k=0}^n a_k^p L_k = X^p.
+  \]
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $u$ un endomorphisme de $E$.\\
+Montrer que $\dim(\Ker(u^2)) \leqslant 2\dim(\Ker u)$.\\
+\emph{Indication : On appliquera le théorème du rang à la restriction de $u$ à $\Ker(u^2)$.}
+\end{exercice}
+
+\begin{exercice}[Classique]
+Soit $E$ un $\K$-espace vectoriel et $f$ un endomorphisme de $E$ tel que
+\[
+  \forall x \in E,\ \exists \lambda_x \in \K,\quad f(x) = \lambda_x x.
+\]
+Montrer que $f$ est une homothétie.
+\end{exercice}
+
+\begin{exercice}
+Soit $u$ un endomorphisme de rang $1$ d'un $\K$-espace vectoriel $E$.
+\begin{enumerate}
+  \item Montrer qu'il existe un unique $\lambda \in \K$ tel que $u^2 = \lambda u$.
+  \item On suppose que $\lambda \neq 1$ et que $E$ est de dimension finie. Montrer que $u - \operatorname{Id}_E$ est un automorphisme de $E$ et déterminer sa réciproque.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Classique]
+Soient $A, B \in \mathcal{M}_n(\R)$ semblables dans $\mathcal{M}_n(\C)$, c'est-à-dire telles qu'il existe $P \in \operatorname{GL}_n(\C)$ vérifiant $A = PBP^{-1}$.
+\begin{enumerate}
+  \item On note $P = P_1 + iP_2$ avec $P_1, P_2 \in \mathcal{M}_n(\R)$.\\
+  Montrer que pour tout réel $x$, $A(P_1 + xP_2) = (P_1 + xP_2)B$.
+  \item Montrer que $x \mapsto \det(P_1 + xP_2)$ est une fonction polynomiale non identiquement nulle.
+  \item En déduire qu'il existe un réel $a$ tel que $P_1 + aP_2$ est inversible.
+  \item Conclure que $A$ et $B$ sont semblables dans $\mathcal{M}_n(\R)$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Classique]
+Soit $A \in \mathcal{M}_n(\C)$ une matrice nilpotente d'ordre $p$, c'est-à-dire telle que $A^p = 0$ avec $p$ minimal.
+\begin{enumerate}
+  \item Montrer que $I_n - A$ est inversible.\\
+  \emph{On pourra s'intéresser à $B = \sum_{k=0}^{p-1} A^k$.}
+
+  \item On définit
+  \[
+    \exp(A) = \sum_{j=0}^{p-1} \frac{A^j}{j!}.
+  \]
+  Montrer que pour $A, B$ nilpotentes qui commutent, $A + B$ est nilpotente et $\exp(A+B) = \exp(A)\exp(B)$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}
+Soit $\mathcal{A}$ un sous-groupe fini de $\operatorname{GL}_n(\R)$ tel que $\sum_{M \in \mathcal{A}} \operatorname{tr}(M) = 0$.\\
+Montrer que
+\[
+  \sum_{M \in \mathcal{A}} M = 0.
+\]
+\emph{On posera $P = \frac{1}{\operatorname{Card}(\mathcal{A})} \sum_{M \in \mathcal{A}} M$ et on vérifiera que $P$ est un projecteur, puis que $P = 0$.}
+\end{exercice}
+
+\begin{exercice}[Classique]
+Soient $A, B \in \mathcal{M}_n(\C)$. Résoudre l'équation d'inconnue $X \in \mathcal{M}_n(\C)$ :
+\[
+  X = \operatorname{tr}(X)A + B.
+\]
+\end{exercice}
+
+\begin{exercice}
+Soit $A \in \mathcal{M}_n(\K)$ et $\varphi$ l'endomorphisme de $\mathcal{M}_n(\K)$ qui à une matrice $M$ associe $AM$.\\
+Trouver l'image par $\varphi$ des matrices de la base canonique $(E_{ij})$ de $\mathcal{M}_n(\K)$.\\
+En déduire la trace de $\varphi$.\\
+On pose $\mathcal{B} = (E_{11}, E_{21}, \dots, E_{n1}, E_{12}, \dots, E_{n2}, \dots, E_{nn})$. Déterminer la matrice de $\varphi$ dans la base $\mathcal{B}$.
+\end{exercice}
+
+\begin{exercice}[Pas facile]
+\begin{enumerate}
+  \item Soit $u$ un endomorphisme de $\K^n$ qui n'est pas une homothétie. Montrer qu'il existe une base dans laquelle la matrice associée à $u$ a pour première colonne
+  \[
+    \begin{pmatrix} 0 \\ 1 \\ 0 \\ \vdots \\ 0 \end{pmatrix}.
+  \]
+  \emph{Montrer l'existence d'un vecteur $a$ tel que $(a, u(a))$ est libre.}
+
+  \item Déduire de la question précédente par récurrence que si $A$ est une matrice de $\mathcal{M}_n(\K)$ de trace nulle, alors $A$ est semblable à une matrice de diagonale nulle.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}
+Soit $E$ l'espace vectoriel des fonctions lipschitziennes de $\R$ dans $\R$.
+\begin{enumerate}
+  \item Montrer qu'en posant, pour $f \in E$, $T(f) : x \mapsto f(x) + f\!\left(\frac{x}{2}\right)$, on définit bien un endomorphisme de $E$.
+  \item Montrer l'injectivité de $T$.
+  \item Montrer que la fonction constante égale à $1$ possède un antécédent.
+  \item Soit $g \in E$ telle que $g(0) = 0$. Montrer que $g$ possède un antécédent par $T$.\\
+  \emph{Indication : On pourra raisonner par analyse-synthèse.}
+  \item Conclure.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}
+On considère $E$ un espace vectoriel sur $\K$, $n$ un entier naturel non nul et $u$ un endomorphisme de $E$ tel que $u^n = \operatorname{Id}_E$.\\
+On suppose de plus que $p$ est un projecteur dont l'image est stable par $u$.\\
+On pose
+\[
+  q = \frac{1}{n} \sum_{k=1}^n u^k \circ p \circ u^{n-k}.
+\]
+\begin{enumerate}
+  \item Montrer que $q \circ u = u \circ q$.
+  \item Montrer que $p \circ q = q$.
+  \item Montrer que $q$ est un projecteur.
+  \item Montrer que $q \circ p = p$.
+  \item Montrer que $\operatorname{Im}(q) = \operatorname{Im}(p)$.
+\end{enumerate}
+\end{exercice}
+
+\subsection{Matrices par blocs}
+
+\begin{exercice}[Classique]
+Soient $n, p \geqslant 1$, $A \in \operatorname{GL}_n(\R)$, $B \in \mathcal{M}_{n,p}(\R)$ et $C \in \operatorname{GL}_p(\R)$.\\
+On définit la matrice par blocs
+\[
+  M = \begin{pmatrix} A & B \\ 0 & C \end{pmatrix}.
+\]
+Montrer que $M$ est inversible et déterminer son inverse.
+\end{exercice}
+
+\begin{exercice}
+Soit $A \in \mathcal{M}_n(\R)$ et $I$ la matrice identité d'ordre $n$. On définit la matrice par blocs
+\[
+  M = \begin{pmatrix} I & A \\ -A & I \end{pmatrix}.
+\]
+En considérant la matrice
+\[
+  N = \begin{pmatrix} I & -A \\ 0 & I \end{pmatrix}
+\]
+et le produit $MN$, montrer que $\det(M) = \det(I + A^2)$, puis, en remarquant que $1 + X^2 = (1 + iX)(1 - iX)$, que $\det(M) \geqslant 0$.
+\end{exercice}
+
+\begin{exercice}
+Soient $A, B, C, D \in \mathcal{M}_n(\K)$ telles que $AC = CA$ et $A$ inversible.\\
+Montrer que
+\[
+  \det \begin{pmatrix} A & B \\ C & D \end{pmatrix} = \det(AD - CB).
+\]
+\end{exercice}
+
+\newpage
+\section{Corrections}
+

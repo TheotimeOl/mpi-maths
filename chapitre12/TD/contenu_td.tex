@@ -1,2 +1,438 @@
-Il n'y a rien dans ce TD. Profitez-en pour jouer à Morrowind, Enderal et Nehrim : les 3 meilleurs RPG du monde.
-Ah par contre Enderal et Nehrim sont hyper chiants à lancer sur linux, mais ça vaut le coup :D
+\section{Énoncés des exercices}
+\subsection{Valeurs propres, vecteurs propres}
+
+\begin{exercice}[Exercice 83 Algèbre]
+Soit $u$ et $v$ deux endomorphismes d'un espace vectoriel $E$.
+
+\begin{enumerate}
+  \item Soit $\lambda$ un réel non nul. Prouver que si $\lambda$ est valeur propre de $u\circ v$, alors $\lambda$ est valeur propre de $v\circ u$.
+  \item On considère sur $E = \R[X]$ les endomorphismes $u$ et $v$ définis par
+  \[
+    u : P \longmapsto \int_1^X P \quad \text{et} \quad v : P \longmapsto P'.
+  \]
+  Déterminer $\Ker(u\circ v)$ et $\Ker(v\circ u)$.\\
+  Le résultat de la question 1 reste-t-il vrai pour $\lambda = 0$ ?
+  \item Si $E$ est de dimension finie, démontrer que le résultat de la première question reste vrai pour $\lambda = 0$.\\
+  \emph{Indication : penser à utiliser le déterminant.}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}
+Déterminer les valeurs propres et vecteurs propres de l'endomorphisme $f$ de $\R[X]$ défini par :
+\[
+  \forall P \in \R[X],\quad f(P) = (X+1)(X-3)P' - XP.
+\]
+\emph{Indication : on pourra commencer par déterminer le degré d'un vecteur propre.}
+\end{exercice}
+
+\begin{exercice}
+Dans $E = \R_n[X]$, on considère :
+\[
+  f : P \longmapsto X(1-X)P' + nXP.
+\]
+Vérifier que $f$ est un endomorphisme de $E$, trouver sa matrice dans la base canonique et en déduire ses valeurs propres. Déterminer ensuite ses vecteurs propres.
+\end{exercice}
+
+\subsection{Diagonalisation et applications}
+
+\begin{exercice}[Facile]
+Calculer $A^n = \begin{pmatrix} 2 & 3 \\ 2 & 7 \end{pmatrix}^n$
+pour tout entier naturel $n$.
+\end{exercice}
+
+\begin{exercice}[Facile]
+Calculer $\begin{pmatrix} 3 & 4 \\ 1 & 3 \end{pmatrix}^{100}$.
+\end{exercice}
+
+\begin{exercice}
+Soit $a \in \R^*$, calculer $A^n$ pour la matrice :
+\[
+  A = \begin{pmatrix} 0 & a & a^2 \\ a\inv & 0 & a \\ a^{-2} & a\inv & 0 \end{pmatrix}.
+\]
+\end{exercice}
+
+\begin{exercice}[Exercice 59 Algèbre]
+Soit $E$ l'espace vectoriel des polynômes à coefficients dans $\K$ ($\K = \R$ ou $\K = \C$) de degré inférieur ou égal à $n$.\\
+Soit $f$ l'endomorphisme de $E$ défini par : $\forall P \in E$, $f(P) = P - P'$.
+
+\begin{enumerate}
+  \item Démontrer que $f$ est bijectif de deux manières :
+  \begin{enumerate}
+    \item sans utiliser de matrice de $f$,
+    \item en utilisant une matrice de $f$.
+  \end{enumerate}
+
+  \item Soit $Q \in E$. Trouver $P$ tel que $f(P) = Q$.\\
+  \emph{Indication : si $P \in E$, quel est le polynôme $P^{(n+1)}$ ?}
+
+  \item $f$ est-il diagonalisable ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 63 Algèbre]
+Soit un entier $n \geqslant 1$. On considère la matrice carrée d'ordre $n$ à coefficients réels :
+\[
+  A_n = \begin{pmatrix}
+    2 & -1 & 0 & \cdots & 0 \\
+    -1 & 2 & -1 & \ddots & \vdots \\
+    0 & -1 & \ddots & \ddots & 0 \\
+    \vdots & \ddots & \ddots & 2 & -1 \\
+    0 & \cdots & 0 & -1 & 2
+  \end{pmatrix}.
+\]
+Pour $n \geqslant 1$, on désigne par $D_n$ le déterminant de $A_n$.
+\begin{enumerate}
+  \item Démontrer que $D_{n+2} = 2D_{n+1} - D_n$.
+  \item Déterminer $D_n$ en fonction de $n$.
+  \item Justifier que la matrice $A_n$ est diagonalisable. Le réel $0$ est-il valeur propre de $A_n$ ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 67 Algèbre]
+Soit la matrice :
+\[
+  M = \begin{pmatrix}
+    0 & a & c \\
+    b & 0 & c \\
+    b & -a & 0
+  \end{pmatrix}
+\]
+où $a, b, c$ sont des réels.
+
+$M$ est-elle diagonalisable dans $\mathcal{M}_3(\R)$ ?\\
+$M$ est-elle diagonalisable dans $\mathcal{M}_3(\C)$ ?
+\end{exercice}
+
+\begin{exercice}[Exercice 69 Algèbre]
+On considère la matrice :
+\[
+  A = \begin{pmatrix}
+    0 & a & 1 \\
+    a & 0 & 1 \\
+    a & 1 & 0
+  \end{pmatrix}
+\]
+où $a$ est un réel.
+\begin{enumerate}
+  \item Déterminer le rang de $A$.
+  \item Pour quelles valeurs de $a$ la matrice $A$ est-elle diagonalisable ?
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 70 Algèbre]
+Soit :
+\[
+  A = \begin{pmatrix}
+    0 & 0 & 1 \\
+    1 & 0 & 0 \\
+    0 & 1 & 0
+  \end{pmatrix} \in \mathcal{M}_3(\C).
+\]
+\begin{enumerate}
+  \item Déterminer les valeurs propres et les vecteurs propres de $A$. $A$ est-elle diagonalisable ?
+  \item Soit $(a,b,c) \in \C^3$ et $B = aI_3 + bA + cA^2$, où $I_3$ désigne la matrice identité d'ordre $3$.\\
+  Déduire de la question 1 les éléments propres de $B$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 72 Algèbre]
+Soit $f$ un endomorphisme d'un espace vectoriel $E$ de dimension $n$, et soit $e = (e_1, \dots, e_n)$ une base de $E$.
+
+On suppose que $f(e_1) = f(e_2) = \cdots = f(e_n) = v$, où $v$ est un vecteur donné de $E$.
+\begin{enumerate}
+  \item Donner le rang de $f$.
+  \item $f$ est-il diagonalisable ? (Discuter en fonction du vecteur $v$.)
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 68 Algèbre]
+Soit la matrice :
+\[
+  A = \begin{pmatrix}
+    1 & -1 & 1 \\
+    -1 & 1 & -1 \\
+    1 & -1 & 1
+  \end{pmatrix}.
+\]
+\begin{enumerate}
+  \item Démontrer que $A$ est diagonalisable de quatre manières :
+  \begin{enumerate}
+    \item sans calcul,
+    \item en calculant directement le déterminant $\det(\lambda I_3 - A)$, où $I_3$ est la matrice identité d'ordre $3$, et en déterminant les sous-espaces propres,
+    \item en utilisant le rang de la matrice,
+    \item en calculant $A^2$.
+  \end{enumerate}
+  \item On suppose que $A$ est la matrice d'un endomorphisme $u$ d'un espace euclidien dans une base orthonormée.\\
+  Trouver une base orthonormée dans laquelle la matrice de $u$ est diagonale.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 73 Algèbre]
+On pose :
+\[
+  A = \begin{pmatrix}
+    2 & 1 \\
+    4 & -1
+  \end{pmatrix}.
+\]
+\begin{enumerate}
+  \item Déterminer les valeurs propres et les vecteurs propres de $A$.
+  \item Déterminer toutes les matrices qui commutent avec la matrice
+  \[
+    \begin{pmatrix}
+      3 & 0 \\
+      0 & -2
+    \end{pmatrix}.
+  \]
+  En déduire que l'ensemble des matrices qui commutent avec $A$ est $\Vect(I_2, A)$.
+\end{enumerate}
+\end{exercice}
+
+\newpage
+\begin{exercice}[Exercice 74 Algèbre]
+\begin{enumerate}
+  \item On considère la matrice :
+  \[
+    A = \begin{pmatrix}
+      1 & 0 & 2 \\
+      0 & 1 & 0 \\
+      2 & 0 & 1
+    \end{pmatrix}.
+  \]
+  \begin{enumerate}
+    \item Justifier sans calcul que $A$ est diagonalisable.
+    \item Déterminer les valeurs propres de $A$ puis une base de vecteurs propres associés.
+  \end{enumerate}
+  \item On considère le système différentiel :
+  \[
+    \begin{cases}
+      x' = x + 2z \\
+      y' = y \\
+      z' = 2x + z
+    \end{cases}
+  \]
+  où $x, y, z$ désignent trois fonctions de la variable $t$, dérivables sur $\R$.\\
+  En utilisant la question 1 et en le justifiant, résoudre ce système.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 75 Algèbre]
+On considère la matrice :
+\[
+  A = \begin{pmatrix}
+    -1 & -4 \\
+    1 & 3
+  \end{pmatrix}.
+\]
+\begin{enumerate}
+  \item Démontrer que $A$ n'est pas diagonalisable.
+  \item On note $f$ l'endomorphisme de $\R^2$ canoniquement associé à $A$.\\
+  Trouver une base $(v_1, v_2)$ de $\R^2$ dans laquelle la matrice de $f$ est de la forme
+  \[
+    \begin{pmatrix}
+      a & b \\
+      0 & c
+    \end{pmatrix}.
+  \]
+  On donnera explicitement les valeurs de $a$, $b$ et $c$.
+  \item En déduire la résolution du système différentiel
+  \[
+    \begin{cases}
+      x' = -x - 4y \\
+      y' = x + 3y.
+    \end{cases}
+  \]
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Facile]
+Déterminer les valeurs propres et les sous-espaces propres des endomorphismes de $\R^3$ associés dans la base canonique aux matrices suivantes :
+\[
+  \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}, \qquad
+  \begin{pmatrix} 7 & 2 & -2 \\ 2 & 4 & -1 \\ -2 & -1 & 4 \end{pmatrix}.
+\]
+Sont-elles diagonalisables ?
+\end{exercice}
+
+\begin{exercice}
+Déterminer les matrices $M \in \mathcal{M}_3(\R)$ solutions de l'équation :
+\[
+  M^2 = \begin{pmatrix} 9 & 0 & 0 \\ 0 & 4 & 0 \\ -1 & 0 & 1 \end{pmatrix}.
+\]
+\end{exercice}
+
+\begin{exercice}
+Convergence et limite de la suite vectorielle de $\R^3$ de premier terme $(u_0, v_0, w_0)$ et telle que :
+\[
+  \begin{cases}
+    u_{n+1} = \frac{1}{4}(2u_n + v_n + w_n) \\
+    v_{n+1} = \frac{1}{4}(u_n + 2v_n + w_n) \\
+    w_{n+1} = \frac{1}{4}(u_n + v_n + 2w_n).
+  \end{cases}
+\]
+\end{exercice}
+
+\begin{exercice}
+Soit $u$ un endomorphisme d'un $\K$-espace vectoriel $E$ de dimension finie.\\
+Démontrer que $u$ est diagonalisable si et seulement si tout sous-espace vectoriel $F$ admet au moins un supplémentaire stable par $u$.
+\end{exercice}
+
+\begin{exercice}
+Soit $A \in \mathcal{M}_{2p}(\R)$ telle que $A^2 + I_{2p} = 0$. Montrer que $A$ est diagonalisable dans $\mathcal{M}_{2p}(\C)$.\\
+En remarquant que si $x$ et $\overline{x}$ sont deux vecteurs complexes conjugués dans $\C^{2p}$ alors $\frac{1}{2}(x + \overline{x})$ et $\frac{1}{2i}(x - \overline{x})$ sont deux vecteurs réels, démontrer que $A$ est semblable dans $\mathcal{M}_{2p}(\R)$ à la matrice diagonale par blocs :
+\[
+  \Diag\left(\begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \dots, \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\right).
+\]
+\end{exercice}
+
+\subsection{Polynômes annulateurs}
+
+\begin{exercice}
+Soit $E = \mathcal{M}_n(\K)$ et $\varphi$ l'endomorphisme de $E$ défini par :
+\[
+  \varphi : M \longmapsto -M + \tr(M)I_n.
+\]
+Trouver les éléments propres de $\varphi$. Trouver un polynôme annulateur de $\varphi$.
+\end{exercice}
+
+\begin{exercice}[Diagonalisation simultanée, Moyen]
+Soit $E$ un $\K$-espace vectoriel de dimension finie et $u, v$ deux endomorphismes diagonalisables et permutables de $E$ : $u \circ v = v \circ u$.\\
+Démontrer que $u$ et $v$ sont simultanément diagonalisables, c'est-à-dire qu'il existe une base de $E$ formée de vecteurs propres communs à $u$ et $v$.\\
+\emph{Indication : utiliser les restrictions de $v$ aux sous-espaces propres de $u$.}
+\end{exercice}
+
+\begin{exercice}
+\begin{enumerate}
+  \item Soit $E$ un $\K$-espace vectoriel de dimension $n$ et $u \in \mathcal{L}(E)$ ayant $n$ valeurs propres distinctes : $\Sp(u) = \{\lambda_1, \dots, \lambda_n\}$.\\
+  Démontrer que tout endomorphisme $v$ qui commute avec $u$ est diagonalisable, et simultanément avec $u$. Quelle est alors la dimension du commutant $\mathcal{C}(u)$ de $u$ ? Montrer enfin que $\mathcal{C}(u) = \K[u]$.
+  \item Décrire le commutant de la matrice réelle
+  \[
+    A = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 1 & 1 & 1 \end{pmatrix}.
+  \]
+\end{enumerate}
+\end{exercice}
+
+\newpage
+\begin{exercice}
+Soit $A, B \in \mathcal{M}_n(\K)$ telles que : $\exists M \in \mathcal{M}_n(\C)$, $M \neq 0$, $AM = MB$.\\
+Démontrer que $A$ et $B$ ont au moins une valeur propre commune : $\Sp(A) \cap \Sp(B) \neq \varnothing$.\\
+\emph{Indication : montrer que pour tout polynôme $P$, on a $P(A)M = MP(B)$. Utiliser alors $P = M_A$ polynôme minimal de $A$ pour établir que $M_A(B)$ n'est pas inversible.}
+\end{exercice}
+
+\begin{exercice}
+Soient $f, u, v$ trois endomorphismes du $\K$-espace vectoriel $E$ de dimension finie, et $(\alpha, \beta)$ deux scalaires non nuls distincts tels que :
+\[
+  f = \alpha u + \beta v, \qquad f^2 = \alpha^2 u + \beta^2 v, \qquad f^3 = \alpha^3 u + \beta^3 v.
+\]
+Déterminer un polynôme annulateur de degré $\leqslant 3$ de $f$.\\
+Montrer que $u, v$ sont des projecteurs de $E$ dont on donnera la signification géométrique et que pour tout $n \in \N^*$, $f^n = \alpha^n u + \beta^n v$.
+\end{exercice}
+
+\begin{exercice}
+Pour quels $(a, b, c) \in \K^3$ la matrice
+\[
+  \begin{pmatrix}
+    1 & a & b & c \\
+    0 & 1 & 0 & 0 \\
+    0 & 1 & 2 & 0 \\
+    0 & -1 & 0 & 2
+  \end{pmatrix}
+\]
+est-elle diagonalisable ?
+\end{exercice}
+
+\begin{exercice}[Moyen]
+Soit $A \in \mathcal{M}_n(\K)$ diagonalisable ; il est bien clair que $A^2$ est aussi diagonalisable.\\
+Démontrer que la réciproque est vraie lorsque $\K = \C$ et que $A$ est inversible.\\
+\emph{Indication : utiliser un annulateur convenable de $A^2$ et sa factorisation dans $\C[X]$.}
+\end{exercice}
+
+\begin{exercice}[Exercice 62 Algèbre]
+Soit $E$ un espace vectoriel sur $\R$ ou $\C$. Soit $f \in \mathcal{L}(E)$ tel que $f^2 - f - 2\Id = 0$.
+\begin{enumerate}
+  \item Prouver que $f$ est bijectif et exprimer $f\inv$ en fonction de $f$.
+  \item Prouver que $E = \Ker(f + \Id) \oplus \Ker(f - 2\Id)$ :
+  \begin{enumerate}
+    \item en utilisant le lemme des noyaux ;
+    \item sans utiliser le lemme des noyaux.
+  \end{enumerate}
+  \item Dans cette question, on suppose que $E$ est de dimension finie.\\
+  Prouver que $\im(f + \Id) = \Ker(f - 2\Id)$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 65 Algèbre]
+Soit $u$ un endomorphisme d'un espace vectoriel $E$ sur le corps $\K$ ($= \R$ ou $\C$). On note $\K[X]$ l'ensemble des polynômes à coefficients dans $\K$.
+\begin{enumerate}
+  \item Démontrer que :
+  \[
+    \forall (P,Q) \in \K[X] \times \K[X],\quad (PQ)(u) = P(u) \circ Q(u).
+  \]
+  \item
+  \begin{enumerate}
+    \item Démontrer que : $\forall (P,Q) \in \K[X] \times \K[X]$, $P(u) \circ Q(u) = Q(u) \circ P(u)$.
+    \item Démontrer que pour tout $(P,Q) \in \K[X] \times \K[X]$ :
+    \[
+      \text{($P$ polynôme annulateur de $u$)} \implies \text{($PQ$ polynôme annulateur de $u$)}.
+    \]
+  \end{enumerate}
+  \item Soit :
+  \[
+    A = \begin{pmatrix} -1 & -2 \\ 1 & 2 \end{pmatrix}.
+  \]
+  Écrire le polynôme caractéristique de $A$, puis en déduire que le polynôme $R = X^4 + 2X^3 + X^2 - 4X$ est un polynôme annulateur de $A$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 88 Algèbre]
+\begin{enumerate}
+  \item Soit $E$ un $\K$-espace vectoriel ($\K = \R$ ou $\C$). Soit $u \in \mathcal{L}(E)$ et $P \in \K[X]$.\\
+  Prouver que si $P$ annule $u$, alors toute valeur propre de $u$ est racine de $P$.
+  \item Soit $n \in \N$ tel que $n \geqslant 2$. On pose $E = \mathcal{M}_n(\R)$.\\
+  Soit $A = (a_{i,j})_{1 \leqslant i,j \leqslant n}$ la matrice de $E$ définie par
+  \[
+    a_{i,j} = \begin{cases} 0 & \text{si } i = j, \\ 1 & \text{si } i \neq j. \end{cases}
+  \]
+  Soit $u \in \mathcal{L}(E)$ défini par : $\forall M \in E$, $u(M) = M + \tr(M)A$.
+  \begin{enumerate}
+    \item Prouver que le polynôme $X^2 - 2X + 1$ est annulateur de $u$.
+    \item $u$ est-il diagonalisable ?\\
+    Justifier votre réponse en utilisant deux méthodes (une avec puis sans l'aide de la question 1).
+  \end{enumerate}
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 91 Algèbre]
+On considère la matrice
+\[
+  A = \begin{pmatrix}
+    0 & 2 & -1 \\
+    -1 & 3 & -1 \\
+    -1 & 2 & 0
+  \end{pmatrix} \in \mathcal{M}_3(\R).
+\]
+\begin{enumerate}
+  \item Montrer que $A$ n'admet qu'une seule valeur propre que l'on déterminera.
+  \item La matrice $A$ est-elle inversible ? Est-elle diagonalisable ?
+  \item Déterminer, en justifiant, le polynôme minimal de $A$.
+  \item Soit $n \in \N$. Déterminer le reste de la division euclidienne de $X^n$ par $(X-1)^2$ et en déduire la valeur de $A^n$.
+\end{enumerate}
+\end{exercice}
+
+\begin{exercice}[Exercice 93 Algèbre]
+Soit $E$ un espace vectoriel réel de dimension finie $n > 0$ et $u \in \mathcal{L}(E)$ tel que $u^3 + u^2 + u = 0$.\\
+On notera $\Id$ l'application identité sur $E$.
+\begin{enumerate}
+  \item Montrer que $\im u \oplus \Ker u = E$.
+  \item
+  \begin{enumerate}
+    \item Énoncer le lemme des noyaux pour deux polynômes.
+    \item En déduire que $\im u = \Ker(u^2 + u + \Id)$.
+  \end{enumerate}
+  \item On suppose que $u$ est non bijectif.\\
+  Déterminer les valeurs propres de $u$. Justifier la réponse.
+\end{enumerate}
+\end{exercice}
+
+\newpage
+\section{Corrections}

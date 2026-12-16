@@ -9,6 +9,7 @@
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=prepa, prefix=prepa@}
 \DeclareBoolOption[false]{td}
+\DeclareBoolOption[true]{xens}
 \ProcessKeyvalOptions*
 
 % =============================================================================
@@ -245,6 +246,36 @@
       top=0pt,
       bottom=0pt,
     }
+  },
+  xensblock/.style={
+    enhanced,
+    breakable,
+    sharp corners,
+    width=\dimexpr\linewidth-1.8pt\relax,
+    boxrule=0.4pt,
+    colframe=black!25,
+    colback=white,
+    interior style={left color=vorange!3, right color=white},
+    borderline west={1.8pt}{0pt}{vorange},
+    left=9pt,
+    right=9pt,
+    top=10pt,
+    bottom=7pt,
+    fonttitle=\bfseries\upshape\color{vorange!95!black},
+    attach boxed title to top left={
+      xshift=10pt,
+      yshift=-\tcboxedtitleheight/2
+    },
+    boxed title style={
+      sharp corners,
+      boxrule=0.4pt,
+      colframe=vorange!80!black,
+      colback=white,
+      left=6pt,
+      right=6pt,
+      top=1pt,
+      bottom=1pt,
+    }
   }
 }
 
@@ -293,6 +324,23 @@
 
 \theoremstyle{remark}
 \newtheorem*{remarque}{Remarque}
+
+\NewEnviron{xens}[1][]{%
+  \ifprepa@xens
+    \begin{tcolorbox}[
+      xensblock,
+      title={%
+        \ifstrempty{#1}{%
+          Complément HP%
+        }{%
+          Complément HP~--~#1%
+        }%
+      }
+    ]%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
 
 % =============================================================================
 % NOTES DANS LA MARGE
