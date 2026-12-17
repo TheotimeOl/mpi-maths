@@ -1,66 +1,65 @@
-Soit $\K = \R$ ou $\C$. 
+Dans tout le chapitre, $\K = \R$ ou $\C$. 
 
 \section*{Préambule}
 
 \begin{definition}{}{}
-    Soit $I$ un intervalle réel tel que $\mathring I \neq \emptyset$ et $f : I \to \C$. 
-    On dit que $f$ est \textit{continue par morceaux} sur $I$ et on note $f \in \mc{pm}(I, \C)$ si pour tout segment 
+    Soit $I$ un intervalle réel tel que $\mathring I \neq \emptyset$ et $f : I \to \K$. 
+
+    On dit que $f$ est \textit{continue par morceaux} sur $I$ et on note $f \in \mc{pm}(I, \K)$ si pour tout segment 
     $[a, b] \subset I$, $f$ est continue par morceaux sur $[a, b]$, c'est-à-dire qu'il existe 
-    $(c_i)_{0 \leq i \leq n}$ une subdivision de $[a, b]$ telle que pour tout $i \in \{0, \ldots, n-1\}$,
+    $(c_i)_{0 \leqslant i \leqslant n}$ une subdivision de $[a, b]$ telle que pour tout $i \in \{0, \ldots, n-1\}$,
     $f_{|]c_i, c_{i+1}[}$ est continue et prolongeable par continuité en $c_i$ et $c_{i+1}$.
 \end{definition}
 
-
 \section{Intégrale sur \texorpdfstring{$[a, + \infty[$}{x >= a}}
 
-Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
+Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$.
 
-\subsection{Intégrale généralisée }
+\subsection{Intégrale généralisée}
 
-\begin{definition}{Intégrale généralisée}{}
+\begin{definition}{Intégrale généralisée convergente}{}
     On dit que \textit{l'intégrale généralisée} $\ds \int_a^{+ \infty} f(t) \dt$ converge ssi 
-    la fonction $\fonction{}{[a, + \infty[}{\K}{x}{\int_a^x f(t) \dt}$ a une limite finie quand 
-    $x$ tend vers $+ \infty$. Cette limite est notée 
-    $$\int_a^{+ \infty} f(t) \dt = \int_{a }^{+ \infty   } f = \lim_{x \to + \infty} \int_{a }^{x } f$$
+    la fonction $\fonction{F}{[a, + \infty[}{\K}{x}{\int_a^x f(t) \dt}$ a une limite finie quand 
+    $x$ tend vers $+ \infty$. Cette limite est notée :
+    \[\int_a^{+ \infty} f(t) \dt = \int_{a }^{+ \infty   } f = \lim_{x \to + \infty} \int_{a }^{x } f\]
 \end{definition}
 
 \begin{proposition}{Chasles}{}
     Soit $a \leqslant b $. Alors $\ds \int_b^{+ \infty} f $ converge ssi 
-    $\ds \int_a^{+ \infty} f $ converge et on a 
-    $$\int_a^{+ \infty} f = \int_a^b f + \int_b^{+ \infty} f$$
-
+    $\ds \int_a^{+ \infty} f $ converge et on a alors :
+    \[\int_a^{+ \infty} f = \int_a^b f + \int_b^{+ \infty} f\]
+    
     On dit que l'intégrale de $f$ est convergente en $+\infty$.
 \end{proposition}
 
 \begin{proof}
-    Pour $x \geqslant a$, on a 
-    $$\int_a^x f(t) dt = \int_a^b f(t) dt + \int_b^x f(t) dt$$
+    Pour $x \geqslant a$, on a :
+    \[\int_a^x f(t) \dt = \int_a^b f(t) \dt + \int_b^x f(t) \dt\]
 \end{proof}
 
-\subsubsection{Exemples fondamentaux }
+\subsubsection{Exemples fondamentaux}
 
 \begin{proposition}{}{}
-    Soit $\alpha \in \R$, alors $\ds \int_{1 }^{+ \infty   } \frac{1}{t^\alpha} dt$ converge
+    Soit $\alpha \in \R$, alors $\ds \int_1^{+\infty} \frac{1}{t^\alpha} \dt$ converge
     ssi $\alpha > 1$. 
 \end{proposition}
 
 \begin{proof}
     La fonction est continue donc continue par morceaux sur $[1, + \infty[$.
 
-    Soit $x > 1$. Si $\alpha \neq 1$, on a $\ds \int_{1 }^{x } \frac \dt {t^\alpha} = \frac{1}{1 - \alpha} \left[ - \frac{1}{t^{\alpha - 1}} \right]^x_1$
+    Soit $x > 1$. Si $\alpha \neq 1$, on a $\ds \int_1^x \frac \dt {t^\alpha} = \frac{1}{1 - \alpha} \left[- \frac{1}{t^{\alpha - 1}} \right]^x_1$
 
-
-    \avspace Si $\alpha > 1$, alors $= \frac{1}{\alpha - 1} \left( 1 - \frac{1}{x^{\alpha - 1}} \right) \xrightarrow[x \to + \infty   ]{} 0$
+    \avspace Si $\alpha > 1$, alors $= \frac{1}{\alpha - 1} \left(1 - \frac{1}{x^{\alpha - 1}} \right) \xrightarrow[x \to + \infty]{} 0$
     donc l'intégrale converge. 
     
-    \avspace Si $\alpha < 1$, alors $= \ds \frac{1 }{ 1 - \alpha } \left( \frac{1}{x^{\alpha - 1}} - 1 \right) \xrightarrow[x \to + \infty   ]{} + \infty$
+    \avspace Si $\alpha < 1$, alors $= \ds \frac{1}{1 - \alpha} \left(\frac{1}{x^{\alpha - 1}} - 1 \right) \xrightarrow[x \to + \infty   ]{} + \infty$
     donc l'intégrale diverge.
 
-    \avspace Si $\alpha = 1$, alors $\ds \int_{1 }^{x } \frac \dt t = [\ln t]^x_1 = \ln x \xrightarrow[x \to + \infty   ]{} + \infty$
+    \avspace Si $\alpha = 1$, alors $\ds \int_1^x \frac \dt t = [\ln t]^x_1 = \ln x \xrightarrow[x \to + \infty]{} + \infty$
 \end{proof}
 
 \begin{proposition}{}{}
-    Soit $a \in \R$, alors $\ds \int_{0 }^{ + \infty   } e^{-at} \dt$ converge ssi $a > 0$.
+    Soit $a \in \R$, alors $\ds \int_0^{+ \infty} e^{-at} \dt$ converge ssi $a > 0$.
 \end{proposition}
 
 \begin{proof}
@@ -68,15 +67,14 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 
     Si $a = 0$, l'intégrale diverge clairement.
 
-    Si $a \neq 0$, $\ds \int_a^x e^{-at} dt = \frac 1 a \left[ 1 - e^{-at} \right] \to \frac 1 a$ si $a > 0$ et diverge sinon.
+    Si $a \neq 0$, $\ds \int_a^x e^{-at} \dt = \frac 1 a \left[ 1 - e^{-at} \right] \to \frac 1 a$ si $a > 0$ et diverge sinon.
 \end{proof}
 
-
-
 \begin{definition}{}{}
-    Soit $f \in \mc 0 ([a, + \infty[, \K)$ tel que $\ds \int_a^{+ \infty} f(t) dt$ converge.
-    Alors $\fonction G {[a, + \infty[}{\K}{x}{\int_x^{+ \infty} f(t) dt}$ est bien définie, de 
-    classe $\mc 1$ et $G' = -f$. 
+    Soit $f \in \mc 0 ([a, + \infty[, \K)$ tel que $\ds \int_a^{+ \infty} f(t) \dt$ converge.
+    Alors :
+    \[\fonction G {[a, + \infty[}{\K}{x}{\int_x^{+ \infty} f(t) \dt}\]
+    est bien définie, de classe $\mc 1$ et $G' = -f$. 
 \end{definition}
 
 \begin{proof}
@@ -88,14 +86,14 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 \subsection{Cas des fonctions positives}
 
 \begin{proposition}{}{}
-    Soit $f \in \mc{pm}([a, + \infty[, \R^+)$ et $\fonction{F}{[a, + \infty[}{\R^+}{x}{\int_a^x f(t) dt}$.
-    Alors $F$ est croissante et $\ds \int_a^{+ \infty} f(t) dt$ converge ssi $F$ est majorée.
+    Soit $f \in \mc{pm}([a, + \infty[, \R^+)$ et $\fonction{F}{[a, +\infty[}{\R^+}{x}{\int_a^x f(t) \dt}$.
+    Alors $F$ est croissante et $\ds \int_a^{+ \infty} f(t) \dt$ converge ssi $F$ est majorée.
 \end{proposition}
 
 \begin{proof}
     Soit $x \leqslant y \in [a, +\infty[$ et $F(y) - F(x) = \ds \int_a^y f - \int_a^x f = \int_x^y f \geqslant 0$ donc $F$ est croissante.
 
-    Par le théorème de la limite monotone, $F$ a une limite dans $\bar{\R}$ en $+\infty$.
+    Par le théorème de la limite monotone, $F$ a une limite dans $\overline{\R}$ en $+\infty$.
 
     Donc $\ds \int_{a }^{+\infty   } f$ converge ssi cette limite est finie, ssi $F$ est majorée.
 \end{proof}
@@ -104,10 +102,8 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     Dans le cas où $f$ est positive et où $\ds \int_{a }^{+ \infty   } f(t) \dt$ diverge, on a 
     donc $\ds \lim_{x \to + \infty   } \int_{a }^{x } f(t) \dt = + \infty$.
     On notera alors 
-    $$\int_{a }^{+ \infty   } f(t) \dt = + \infty$$
+    \[\int_{a }^{+ \infty   } f(t) \dt = + \infty\]
 \end{remarque}
-
-
 
 \begin{proposition}{}{}
     Soit $f \in \mc{pm}([a, + \infty[, \R^+)$. On peut avoir $\ds \int_a^{+ \infty} f(t) dt$ 
@@ -177,18 +173,16 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 
 \begin{theoreme}{Inégalité triangulaire intégrale généralisée}{}
     Si $f$ est intégrable sur $[a, + \infty[$, alors $\ds \int_a^{+ \infty} f$ converge et 
-    $$\left| \int_{a }^{+\infty} f \right| \leqslant \int_{a }^{+\infty} |f(t)| dt $$
+    \[\left| \int_{a }^{+\infty} f \right| \leqslant \int_{a }^{+\infty} |f(t)| \dt\]
 \end{theoreme}
 
-\idee{
-    Découper en partie réelle et imaginaire, puis en parties positives et négatives.
-}
+\idee{Découper en partie réelle et imaginaire, puis en parties positives et négatives.}
 
 \begin{proof}
     Supposons que $\int_a^{+ \infty} |f(t)| dt$ converge.
 
     Soit $x \geqslant a$,
-    $$\int_a^x f(t) \dt = \int_a^x (\re f)^+(t) \dt - \int_a^x (\re f)^-(t) \dt + i \left( \int_a^x (\im f)^+(t) \dt - \int_a^x (\im f)^-(t) \dt \right)$$
+    \[\int_a^x f(t) \dt = \int_a^x (\re f)^+(t) \dt - \int_a^x (\re f)^-(t) \dt + i \left( \int_a^x (\im f)^+(t) \dt - \int_a^x (\im f)^-(t) \dt \right)\]
     par linéarité de l'intégrale sur un segment.
 
     Or $\forall t$, $0 \leqslant (\re f^+) \leqslant \left| \re f(t) \right| \leqslant |f(t)|$ or 
@@ -257,7 +251,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     $h(u) = - \cos u$, donc $h'(u) = \sin u$.
     On a donc :
 
-    $$ \int_{1 }^{x } \sin(t^2) \dt = \left[ - \frac{\cos u}{2 \sqrt u} \right]_{1}^{x^2} + \int_{1}^{x^2} \frac{\cos u}{4 u^{3/2}} du $$
+    \[\int_{1 }^{x } \sin(t^2) \dt = \left[ - \frac{\cos u}{2 \sqrt u} \right]_{1}^{x^2} + \int_{1}^{x^2} \frac{\cos u}{4 u^{3/2}} du \]
 
     Or $\left| \frac{\cos u  }{u^{3/2}} \right| \leqslant \frac{1}{u^{3/2}}$ et $\ds \int_{1}^{+ \infty} \frac{1}{u^{3/2}} du$ converge donc
     $\ds \int_{1}^{+ \infty} \frac{\cos u}{4 u^{3/2}} du$ converge absolument donc converge.
@@ -358,7 +352,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     Posons $c \in I$ et $\fonction{F_c}{I}{\K}{x}{\int_c^x f(t) \dt}$, continue sur $I$. 
     On dit que $\ds \int_{a }^{b } f(t) \dt$ converge ssi $F_c$ a des limites finies 
     en $a$ et $b$. Dans ce cas, on définit : 
-    $$\int_a^b f(t) \dt = \lim_{x \to b} F_c(x) - \lim_{x \to a} F_c(x)$$
+    \[\int_a^b f(t) \dt = \lim_{x \to b} F_c(x) - \lim_{x \to a} F_c(x)\]
 
     Ces notions ne dépendent pas du choix de $c$.
 \end{definition}
@@ -443,8 +437,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     \end{itemize}
 \end{proposition}
 
-
-\subsection{Fonctions intégrables }
+\subsection{Fonctions intégrables}
 
 \begin{definition}{Fonction intégrable}{}
     Soit $f \in \mc{pm}(I, \K)$. On dit que $f$ est intégrable sur $I$ ou que 
@@ -517,7 +510,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 
     On a donc $\inf J = 0$ et $\sup J = b - a$. Alors 
     
-    $$ \int_{a }^{b } f(t) \dt \text{ converge ssi } \int_{0 }^{b - a }f(a + u) \mathrm d u$$
+    \[\int_{a }^{b } f(t) \dt \text{ converge ssi } \int_{0 }^{b - a }f(a + u) \mathrm d u\]
 
     De même, $\int_a^b f(t) \dt$ converge ssi $\int_0^{b - a} f(b - u) \mathrm d u$. 
 \end{proposition}
@@ -643,7 +636,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     est continue en $c$. 
 
     Donc $\ds \int_{a }^{c }f$ et $\ds \int_{c }^{b } f$ convergent et
-    $$ \int_{a }^{b } f = \lim_{x \to b} F(x) - \lim_{x \to a} F(x) = \left( \lim_{x \to b} F(x) - F(c) \right) + \left( F(c) - \lim_{x \to a} F(x) \right) = \int_{c }^{b } f + \int_{a }^{c } f $$
+    \[\int_{a }^{b } f = \lim_{x \to b} F(x) - \lim_{x \to a} F(x) = \left( \lim_{x \to b} F(x) - F(c) \right) + \left( F(c) - \lim_{x \to a} F(x) \right) = \int_{c }^{b } f + \int_{a }^{c } f\]
 \end{proof}
 
 \begin{theoreme}{Intégration par parties}{}
@@ -655,7 +648,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     \end{itemize} 
 
     Alors $\ds \int_a^b u(t) v'(t) \dt$ converge et on a :
-    $$ \int_a^b u'(t) v(t) \dt = \left[ u(t) v(t) \right]_a^b - \int_a^b u(t) v'(t) \dt $$
+    \[\int_a^b u'(t) v(t) \dt = \left[ u(t) v(t) \right]_a^b - \int_a^b u(t) v'(t) \dt\]
 \end{theoreme}
 
 
@@ -664,7 +657,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     $G(x) = \int_c^x u(t) v'(t) \dt$.
 
     On a par intégration par parties sur le segment $[c, x]$ :
-    $$ G(x) = u(x) v(x) - u(c) v(c) - F(x) $$
+    \[G(x) = u(x) v(x) - u(c) v(c) - F(x)\]
 
     Par hypothèse, $F$ a des limites finies en $a$ et $b$, et $uv$ aussi, donc $G$ également, et donc 
     $\int_{a }^{b } uv'$ converge et par passage à la limite, $\ds \int_{a }^{b } uv' = \lim_b F - \lim_a F = [uv]_a^b - \int_a^b u'v$.
@@ -685,7 +678,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     On a donc $u(t) v(t) = t \ln (t) \xrightarrow[t \to 0]{t \to 1} 0$ par croissance comparée.
 
     Donc on peut réaliser une intégration par parties, et on a donc 
-    $$\ds \int_{0}^{1} \ln(t) \dt = \left[ t \ln (t) \right]_0^1 - \int_0^1 t \cdot \frac 1 t \dt = - \left[ t \right]_0^1 = -1$$
+    \[\ds \int_{0}^{1} \ln(t) \dt = \left[ t \ln (t) \right]_0^1 - \int_0^1 t \cdot \frac 1 t \dt = - \left[ t \right]_0^1 = -1\]
 \end{exemple}
 
 \begin{theoreme}{Changement de variable}{}
@@ -700,10 +693,10 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     Alors $\ds \int_{a }^{b } f(t) \dt$ et $\ds \int_{\alpha }^{\beta } f \circ \varphi(u) \cdot \varphi'(u) \mathrm d u$ 
     sont de même nature et, en cas de convergence on a :
     
-    $$\ds \int_{a }^{b } f(t) \dt = \ds \int_{\alpha }^{\beta } f \circ \varphi(u) \cdot \varphi'(u) \mathrm d u$$
+    \[\ds \int_{a }^{b } f(t) \dt = \ds \int_{\alpha }^{\beta } f \circ \varphi(u) \cdot \varphi'(u) \mathrm d u\]
 
     Dans le cas où $\varphi$ est strictement décroissante, on a alors : 
-    $$\ds \int_{a }^{b } f(t) \dt = - \ds \int_{\alpha }^{\beta } f \circ \varphi(u) \cdot \varphi'(u) \mathrm d u$$
+    \[\ds \int_{a }^{b } f(t) \dt = - \ds \int_{\alpha }^{\beta } f \circ \varphi(u) \cdot \varphi'(u) \mathrm d u\]
 \end{theoreme}
 
 \begin{remarque}
@@ -775,7 +768,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 
     Donc par changement de variable, on a :
 
-    $$\int_0^{\frac \pi 2} \sqrt{\tan t} \dt = \int_0^{+ \infty} u \cdot \frac{2u}{1 + u^4} \mathrm d u = 2 \int_0^{+ \infty} \frac{u^2}{1 + u^4} \mathrm d u$$
+    \[\int_0^{\frac \pi 2} \sqrt{\tan t} \dt = \int_0^{+ \infty} u \cdot \frac{2u}{1 + u^4} \mathrm d u = 2 \int_0^{+ \infty} \frac{u^2}{1 + u^4} \mathrm d u\]
 
     Cheat code utile : 
     \begin{align}
@@ -788,7 +781,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     $\ds \frac{2u^2 + 1}{u^4 + 1} = \frac 1 {u^2 - \sqrt 2 u + 1} + \frac 1 {u^2 + \sqrt 2 u + 1}$.
 
     Par ailleurs, en posant $u = \frac 1 t$, on a $\mathrm d u = - \frac \dt {t^2}$ et donc 
-    $$A = \int_{+ \infty  }^{0 } \frac{\frac{2 }{t^2 }}{1 + \frac{1 }{t^4 }} \cdot\left( - \frac \dt {t^2} \right) = \int_0^{+ \infty  } \frac{2 }{t^4 + 1 } \dt$$
+    \[A = \int_{+ \infty  }^{0 } \frac{\frac{2 }{t^2 }}{1 + \frac{1 }{t^4 }} \cdot\left( - \frac \dt {t^2} \right) = \int_0^{+ \infty  } \frac{2 }{t^4 + 1 } \dt\]
     Donc 
 
     \begin{align}
@@ -851,7 +844,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 \begin{proof}
     Soient $f, g \in \mathscr L^2(I, \K)$ et $\alpha, \beta \in \K$. Alors
 
-    $$|\alpha f + \beta g|^2 \leqslant \mid \alpha \mid \mid f \mid ^2 + \mid \beta \mid \mid g \mid^2 + 2 |\alpha| |\beta| |f| |g| $$
+    \[|\alpha f + \beta g|^2 \leqslant \mid \alpha \mid \mid f \mid ^2 + \mid \beta \mid \mid g \mid^2 + 2 |\alpha| |\beta| |f| |g|\]
 
     Or $|fg| \leqslant \frac 1 2 (|f|^2 + |g|^2)$, donc $\alpha f + \beta g \in \mathscr L^2(I, \K)$.
 \end{proof}
@@ -863,7 +856,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 
 \begin{theoreme}{Inégalité triangulaire pour les intégrales généralisées}{}
     Soit $f \in \mathscr L^1(I, \K)$. Alors 
-    $$\left| \int_I f(t) \dt \right| \leqslant \int_I |f(t)| \dt$$
+    \[\left| \int_I f(t) \dt \right| \leqslant \int_I |f(t)| \dt\]
 \end{theoreme}
 
 \begin{proof}
@@ -871,10 +864,10 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     $\ds \int_I f$ et $\int_I |f|$ sont bien définies.
 
     \avspace Soient $x < y \in I$. On a 
-    $$\left| \int_x^y f(t) \dt \right| \leqslant \int_x^y |f(t)| \dt$$
+    \[\left| \int_x^y f(t) \dt \right| \leqslant \int_x^y |f(t)| \dt\]
 
     et en faisant tendre $x$ vers $a$ et $y$ vers $b$, on a
-    $$\left| \int_I f(t) \dt \right| \leqslant \int_I |f(t)| \dt$$
+    \[\left| \int_I f(t) \dt \right| \leqslant \int_I |f(t)| \dt\]
 \end{proof}
 
 
@@ -971,16 +964,16 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     $\blacktriangleright$ Supposons que $f(t) \underset{t \to b }{= } o(\varphi(t))$. 
 
     Alors $\forall \varepsilon > 0, \exists c \in ]a, b[$, 
-    $$\forall t \in [c, b[, \, |f(t)| \leqslant \varepsilon \varphi(t)$$
+    \[\forall t \in [c, b[, \, |f(t)| \leqslant \varepsilon \varphi(t)\]
 
     Donc pour $x \geqslant c$, par le même calcul, 
-    $$\left| \int_{a }^{x } f(t) \dt \right| \leqslant \int_a^c | f| + \varepsilon \int_a^x \varphi$$
+    \[\left| \int_{a }^{x } f(t) \dt \right| \leqslant \int_a^c | f| + \varepsilon \int_a^x \varphi\]
 
     Or $\ds \int_a^x \varphi \tend  b + \infty$ donc $\exists c \in ]a, b[$ tel que 
     $\forall x \geqslant c_1, \, \int_a^x \varphi \geqslant \frac 1 \varepsilon$.
 
     Donc pour $x \geqslant \max (c, c_1)$,
-    $$\left| \int_a^x f \right| \leqslant \varepsilon \left[ \int_a^c |f| + 1 \right] \int_a^x \varphi$$
+    \[\left| \int_a^x f \right| \leqslant \varepsilon \left[ \int_a^c |f| + 1 \right] \int_a^x \varphi\]
 
     Donc $\int_a f = o\left( \int_a^x \varphi \right)$.
 
@@ -1000,7 +993,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     \end{itemize}
     Alors 
     $\forall n \in \N$, $f_n$ est intégrable sur $I$ et 
-    $$\int_I f_n(t) \dt \xrightarrow[n \to + \infty]{} \int_I f(t) \dt$$
+    \[\int_I f_n(t) \dt \xrightarrow[n \to + \infty]{} \int_I f(t) \dt\]
 \end{theoreme}
 
 \begin{proof}
@@ -1018,7 +1011,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 
     $\forall n \in \N$ et $\forall x \in [0, 1], \, |f_n(x)| \leqslant 1$, donc on pose 
     $\varphi(x) = 1$ qui est intégrable sur $[0, 1]$. Donc par le théorème de convergence 
-    dominée, $$\int_0^1 f_n(t) \dt \xrightarrow[n \to + \infty]{} \int_0^1 f(t) \dt = 0$$
+    dominée, \[\int_0^1 f_n(t) \dt \xrightarrow[n \to + \infty]{} \int_0^1 f(t) \dt = 0\]
 \end{exemple}
 
 \begin{exemple}
@@ -1046,7 +1039,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     $\varphi$ est continue sur $\R^+$ et $\varphi(t) = o\left( \frac 1 {t^2} \right)$ donc $\varphi$ 
     intégrable sur $[0, + \infty[$.
 
-    Donc par le théorème de convergence dominée, $$a_n = b_n + c_n \xrightarrow[n \to + \infty]{} \int_{0}^{1} f + \int_1^{+ \infty} f = 0$$
+    Donc par le théorème de convergence dominée, \[a_n = b_n + c_n \xrightarrow[n \to + \infty]{} \int_{0}^{1} f + \int_1^{+ \infty} f = 0\]
 \end{exemple}
 
 \begin{exemple}
@@ -1074,7 +1067,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 
     $\varphi$ est continue par morceaux sur $\R^+$ car $\ds e^{-x} = o\left( \frac 1 {x^2} \right)$, 
     donc par le théorème de convergence dominée, 
-    $$a_n \xrightarrow[n \to + \infty]{} 1$$
+    \[a_n \xrightarrow[n \to + \infty]{} 1\]
 \end{exemple}
 
 \begin{theoreme}{Convergence dominée pour les séries de fonctions}{}
@@ -1089,15 +1082,15 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     \end{itemize}
 
     Alors on a : 
-    $$\sum_{n = 0}^{+\infty} \int_I u_n(t) \dt = \int_I \sum_{n = 0}^{+ \infty} u_n(t) \dt$$
+    \[\sum_{n = 0}^{+\infty} \int_I u_n(t) \dt = \int_I \sum_{n = 0}^{+ \infty} u_n(t) \dt\]
 \end{theoreme}
 
 \begin{proof}
     Par le théorème, pour tout $n$ on a $\ds f_n(x) = \sum_{k = 0}^{n } u_k(x)$ qui est intégrable
     donc $u_n = f_n - f_{n - 1}$ aussi (pour $n \geqslant 1$) et 
-    $$\lim_{n \to + \infty} \int_I \sum_{k = 0}^{n } u_k(t) \dt = \int_I \lim_{n \to + \infty} \sum_{k = 0}^{n } u_k(t) \dt$$
+    \[\lim_{n \to + \infty} \int_I \sum_{k = 0}^{n } u_k(t) \dt = \int_I \lim_{n \to + \infty} \sum_{k = 0}^{n } u_k(t) \dt\]
 
-    Donc $$\sum_{n = 0}^{+ \infty} \int_I u_n(t) \dt = \int_I \sum_{n = 0}^{+ \infty} u_n(t) \dt$$
+    Donc \[\sum_{n = 0}^{+ \infty} \int_I u_n(t) \dt = \int_I \sum_{n = 0}^{+ \infty} u_n(t) \dt\]
 \end{proof}
 
 \begin{remarque}
@@ -1129,7 +1122,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
 
     Posons $\varphi = 2 |f|$ qui est intégrable sur $]0, 1[$. Donc par le théorème de convergence dominée 
     appliqué à la suite des sommes partielles, on a 
-    $$A = \sum_{n=0}^{+ \infty} \underbrace{\int_{0}^{1} (-1)^n \ln x \cdot x^n \dx}_{I_n}$$
+    \[A = \sum_{n=0}^{+ \infty} \underbrace{\int_{0}^{1} (-1)^n \ln x \cdot x^n \dx}_{I_n}\]
 
     Posons $u(x) = \ln x$ et $u'(x) = \frac 1 x$ 
 
@@ -1164,7 +1157,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     \end{itemize}
 
     Alors pour tout $x \in J$, $f_x$ est intégrable sur $I$, $g$ est intégrable sur $I$ et 
-    $$\int_I f_x(t) \dt \xrightarrow[x \to a]{} \int_I g(t) \dt$$
+    \[\int_I f_x(t) \dt \xrightarrow[x \to a]{} \int_I g(t) \dt\]
 \end{proposition}
 
 \idee{
@@ -1200,11 +1193,11 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
     Donc $F$ est bien définie sur $\R^+$.
 
     Fixons $t \in [0, + \infty[ $ et alors 
-    $$f_x(t) = \frac{e^{-t}}{1 + t^x} \xrightarrow[x \to + \infty]{} \begin{cases}
+    \[f_x(t) = \frac{e^{-t}}{1 + t^x} \xrightarrow[x \to + \infty]{} \begin{cases}
         e^{-t} & \text{si } t < 1 \\
         \frac{e^{-t}}{2} & \text{si } t = 1 \\
         0 & \text{si } t > 1
-    \end{cases} = g(t)$$
+    \end{cases} = g(t)\]
 
     $g$ est continue par morceaux sur $\R^+$. 
 
@@ -1223,7 +1216,7 @@ Soit $a \in \R$ et $f \in \mc{pm} ([a, + \infty[, \K)$
         \item $\ds \sum_{n = 0}^{+ \infty} f_n$ est continue par morceaux sur $I$
     \end{itemize}
     Alors on a dans $\bar{\R}$ : 
-    $$\sum_{n = 0}^{+ \infty} \int_I f_n(t) \dt = \int_I \sum_{n = 0}^{+ \infty} f_n(t) \dt$$
+    \[\sum_{n = 0}^{+ \infty} \int_I f_n(t) \dt = \int_I \sum_{n = 0}^{+ \infty} f_n(t) \dt\]
 \end{theoreme}
 
 Il y a donc deux cas possibles : 
@@ -1239,7 +1232,7 @@ et on a l'égalité entre la somme de la série des intégrales et l'intégrale 
 
 \begin{exemple}
     Montrons l'existence et calculons la valeur de
-    $$ A = \int_{0}^{+ \infty} \frac{x^2}{e^x - 1} \dx$$ 
+    \[A = \int_{0}^{+ \infty} \frac{x^2}{e^x - 1} \dx\]
 
     Posons $\fonction f {]0, + \infty[}{\R}{x}{\frac{x^2}{e^x - 1}}$ qui est continue et positive sur $[0, + \infty[$.
 
@@ -1260,7 +1253,7 @@ et on a l'égalité entre la somme de la série des intégrales et l'intégrale 
 
     Donc $\sum f_n$ converge simplement et a pour somme $f$ qui est continue par morceaux.
     Par le théorème d'intégration terme à terme pour les fonctions positives, on a
-    $$A = \sum_{n = 0}^{+ \infty} \underbrace{\int_0^{+ \infty} x^2 e^{-(n + 1)x} \dx}_{u_n}$$
+    \[A = \sum_{n = 0}^{+ \infty} \underbrace{\int_0^{+ \infty} x^2 e^{-(n + 1)x} \dx}_{u_n}\]
 
     Cherchons une primitive de la forme $x \mapsto (ax^2 + bx + c)e^{-(n + 1)x}$.
 
@@ -1271,7 +1264,7 @@ et on a l'égalité entre la somme de la série des intégrales et l'intégrale 
     Donc $\ds a = - \frac 1 {n + 1}$, $\ds b = - \frac 2 {(n + 1)^2}$ et $\ds c = - \frac 2 {(n + 1)^3}$.
 
     Donc 
-    $$u_n = \left[ \left( - \frac{x^2}{n + 1} - \frac{2x}{(n + 1)^2} - \frac{2}{(n + 1)^3} \right) e^{-(n + 1)x} \right]_0^{+ \infty} = \frac{2}{(n + 1)^3}$$
+    \[u_n = \left[ \left( - \frac{x^2}{n + 1} - \frac{2x}{(n + 1)^2} - \frac{2}{(n + 1)^3} \right) e^{-(n + 1)x} \right]_0^{+ \infty} = \frac{2}{(n + 1)^3}\]
 
     Donc $\ds A = 2 \zeta(3)$ où $\zeta$ est la fonction de Riemann.
 \end{exemple}
@@ -1284,7 +1277,7 @@ et on a l'égalité entre la somme de la série des intégrales et l'intégrale 
         \item La série $\ds \sum_{n \geqslant 0 } \int_I \mid f_n(t) \mid \dt$ converge
     \end{itemize}
     Alors $\ds \sum_{n = 0 }^{+ \infty} f_n$ est intégrable sur $I$ et 
-    $$\sum_{n = 0}^{+ \infty} \int_I f_n(t) \dt = \int_I \sum_{n = 0}^{+ \infty} f_n(t) \dt$$
+    \[\sum_{n = 0}^{+ \infty} \int_I f_n(t) \dt = \int_I \sum_{n = 0}^{+ \infty} f_n(t) \dt\]
 \end{theoreme}
 
 \begin{proof}
@@ -1310,7 +1303,7 @@ on essaie le 4. En cas d'échec on essaie le 2.
     Les méthodes 1, 3, et 4 échouent (laissé au plaisir du lecteur).
 
     Utilisons la méthode 2 : 
-    $$ \left| \sum_{n = 1}^{N } (-t)^{n - 1} \right| = \left| \frac{1 - (-t)^N}{1 + t} \right| \leqslant \frac{2}{1 + t}$$
+    \[\left| \sum_{n = 1}^{N } (-t)^{n - 1} \right| = \left| \frac{1 - (-t)^N}{1 + t} \right| \leqslant \frac{2}{1 + t}\]
     continue par morceaux et intégrable. 
 
     Donc par théorème de convergence dominée appliqué à la suite des sommes partielles, 
@@ -1356,7 +1349,7 @@ pour $x \in A$ fixé, $\fonction {f(x, \cdot)}{I}{\K}{t}{f(x, t)}$ et pour $t \i
     Par la domination, $F$ est bien définie. Soit $a \in A$ et $(x_n)_{n \in \N}$ une suite de $A$ qui converge 
     vers $a$. Considérons 
 
-    $$F(x_n) = \int_I \underbrace{f(x_n, t)}_{g_n(t)} \dt$$
+    \[F(x_n) = \int_I \underbrace{f(x_n, t)}_{g_n(t)} \dt\]
     
     à $t$ fixé, $g_n(t) = f(x_n, t) \xrightarrow[n \to + \infty]{} f(a, t)$ car 
     $f(\cdot, t)$ est continue.
@@ -1374,7 +1367,7 @@ pour $x \in A$ fixé, $\fonction {f(x, \cdot)}{I}{\K}{t}{f(x, t)}$ et pour $t \i
     Donc on a l'hypothèse de domination. 
 
     Donc par le théorème de convergence dominée, on a 
-    $$F(x_n) \xrightarrow[n \to + \infty]{} \int_I f(a, t) \dt = F(a)$$
+    \[F(x_n) \xrightarrow[n \to + \infty]{} \int_I f(a, t) \dt = F(a)\]
 
     Donc $F$ est continue en $a$, donc sur $A$. 
 \end{proof}
@@ -1444,15 +1437,15 @@ pour $x \in A$ fixé, $\fonction {f(x, \cdot)}{I}{\K}{t}{f(x, t)}$ et pour $t \i
     $\ds |g_n(t)| = \left| \frac{f(x_n, t) - f(a, t)}{x_n - a } \right| \leqslant \varphi(t)$ et 
     donc par l'inégalité des accroissements finis pour $f(\cdot, t)$, car $\forall x, t$ on a $\ds \left| \pp f x (x, t) \right| \leqslant \varphi(t)$, 
     et $\varphi$ étant continue par morceaux et intégrable sur $I$, par le théorème de convergence dominée, on a
-    $$\Delta(x_n) \xrightarrow[n \to + \infty]{} \int_I \pp f x (a, t) \dt$$
+    \[\Delta(x_n) \xrightarrow[n \to + \infty]{} \int_I \pp f x (a, t) \dt\]
 
     Donc par caractérisation séquentielle, 
-    $$\Delta(x) \xrightarrow[x \to a]{} \int_I \pp f x (a, t) \dt$$
+    \[\Delta(x) \xrightarrow[x \to a]{} \int_I \pp f x (a, t) \dt\]
 
     Donc $F$ dérivable en $a$ et $\ds F'(a) = \int_I \pp f x (a, t) \dt$.
 
     De plus $\ds \pp f x (\cdot, t)$ est continue et $\forall x, t$, 
-    $$\left| \pp f x (x, t) \right| \leqslant \varphi(t)$$
+    \[\left| \pp f x (x, t) \right| \leqslant \varphi(t)\]
 
     donc $F'$ continue. 
 \end{proof}
@@ -1461,7 +1454,7 @@ pour $x \in A$ fixé, $\fonction {f(x, \cdot)}{I}{\K}{t}{f(x, t)}$ et pour $t \i
     On peut remplacer l'hypothèse de domination par une hypothèse locale qui est pour tout segment 
     $S \subset A$ il existe $\varphi_S$ continue par morceaux intégrable telle que 
     $\forall x \in S, \forall t \in I$,
-    $$\left| \pp{f}{x} (x, t) \right| \leqslant \varphi_S(t)$$
+    \[\left| \pp{f}{x} (x, t) \right| \leqslant \varphi_S(t)\]
     en particulier si $A = \R$, il suffit de le vérifier pour tout segment du type $[-b, b]$ avec $b > 0$.
 \end{theoreme}
 
@@ -1480,10 +1473,10 @@ pour $x \in A$ fixé, $\fonction {f(x, \cdot)}{I}{\K}{t}{f(x, t)}$ et pour $t \i
     \end{itemize}
 
     \svspace alors $F \in \mc k (A, \K)$ et $\forall j \in \ninter{1}{k}$, $\forall x \in A$, 
-    $$F^{(j)}(x) = \int_I \frac{\partial^j f}{\partial x^j}(x, t) \dt$$
+    \[F^{(j)}(x) = \int_I \frac{\partial^j f}{\partial x^j}(x, t) \dt\]
 \end{theoreme}
 
-\subsection{Exemples }
+\subsection{Exemples}
 
 \begin{exemple}
     Calcul de $\ds \int_{0}^{+ \infty} \frac{\sin t}{t} \dt$.
@@ -1506,7 +1499,7 @@ pour $x \in A$ fixé, $\fonction {f(x, \cdot)}{I}{\K}{t}{f(x, t)}$ et pour $t \i
     \end{align}
 
     Posons $\fonction f {\R^+ \times \R^*_+} \R {(x, t)}{\frac{\sin^2(t)}{t^2}e^{-xt}}$ et pour $x \geqslant 0$, 
-    $$F(x) = \int_0^{+ \infty} \frac{\sin^2(t)}{t^2} e^{-xt} \dt$$
+    \[F(x) = \int_0^{+ \infty} \frac{\sin^2(t)}{t^2} e^{-xt} \dt\]
 
     $F$ est bien définie car à $x$ fixé, $t \mapsto \frac{\sin^2(t)}{t^2} e^{-xt}$ est continue par morceaux et intégrable.
 
@@ -1576,7 +1569,7 @@ pour $x \in A$ fixé, $\fonction {f(x, \cdot)}{I}{\K}{t}{f(x, t)}$ et pour $t \i
 
     \avspace $\blacktriangleright$ Hypothèse de domination
 
-    $\forall t > 0$ et $\forall x$, $$\ds \left| \frac{\sin^2(t)}{t^2}e^{-xt} \right| \leqslant \frac{\sin^2(t)}{t^2}$$ qui est continue par morceaux et intégrable.
+    $\forall t > 0$ et $\forall x$, \[\ds \left| \frac{\sin^2(t)}{t^2}e^{-xt} \right| \leqslant \frac{\sin^2(t)}{t^2}\] qui est continue par morceaux et intégrable.
 
     Donc $F(x) \xrightarrow[x \to + \infty]{} 0$ or $F(x) = \frac 1 2x \ln\left( \frac{x}{\sqrt{x^2 + 4}}\right) - \arctan \frac x 2 + c'$
     et 
@@ -1586,7 +1579,7 @@ pour $x \in A$ fixé, $\fonction {f(x, \cdot)}{I}{\K}{t}{f(x, t)}$ et pour $t \i
         & \underset{x \to + \infty}{\sim} - \frac 2 {x^2}
     \end{align}
 
-    $$F(x) \xrightarrow[x \to + \infty]{} - \frac \pi 2 + c'$$ donc $\ds c' = \frac \pi 2$ 
+    \[F(x) \xrightarrow[x \to + \infty]{} - \frac \pi 2 + c'\] donc $\ds c' = \frac \pi 2$ 
     or $F$ continue en $0$ donc 
     \begin{align}
         F(0) & = \ds \lim_{x \to 0} \frac 1 2 x \ln x - \frac 1 4 x \ln (x^2 + 4) - \arctan \frac x 2 + \frac \pi 2 \\
@@ -1594,7 +1587,7 @@ pour $x \in A$ fixé, $\fonction {f(x, \cdot)}{I}{\K}{t}{f(x, t)}$ et pour $t \i
     \end{align}
 
     Donc 
-    $$\int_0^{+ \infty} \frac{\sin(t)}{t} \dt = \frac \pi 2$$
+    \[\int_0^{+ \infty} \frac{\sin(t)}{t} \dt = \frac \pi 2\]
 \end{exemple}
 
 \subsection{\texorpdfstring{Fonction $\Gamma$ d'Euler (HP)}{Fonction Gamma d'Euler (HP)}}
