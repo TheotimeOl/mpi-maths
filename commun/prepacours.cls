@@ -38,7 +38,6 @@
 \RequirePackage{pgfplots}
 \RequirePackage{titletoc}
 \RequirePackage{enumitem}
-\RequirePackage{luacode}
 \RequirePackage[hidelinks]{hyperref}
 
 \setmainfont{fbb}[
@@ -247,21 +246,21 @@
       bottom=0pt,
     }
   },
-  xensblock/.style={
+    xensblock/.style={
     enhanced,
     breakable,
     sharp corners,
     width=\dimexpr\linewidth-1.8pt\relax,
     boxrule=0.4pt,
-    colframe=black!25,
-    colback=white,
-    interior style={left color=vorange!3, right color=white},
-    borderline west={1.8pt}{0pt}{vorange},
+    colframe=dangerred!70!black,
+    colback=dangerred!8,
+    interior style={left color=dangerred!12, right color=dangerred!4},
+    borderline west={1.8pt}{0pt}{dangerred},
     left=9pt,
     right=9pt,
     top=10pt,
     bottom=7pt,
-    fonttitle=\bfseries\upshape\color{vorange!95!black},
+    fonttitle=\bfseries\upshape\color{black},
     attach boxed title to top left={
       xshift=10pt,
       yshift=-\tcboxedtitleheight/2
@@ -269,7 +268,7 @@
     boxed title style={
       sharp corners,
       boxrule=0.4pt,
-      colframe=vorange!80!black,
+      colframe=dangerred!80!black,
       colback=white,
       left=6pt,
       right=6pt,
@@ -325,17 +324,140 @@
 \theoremstyle{remark}
 \newtheorem*{remarque}{Remarque}
 
-\NewEnviron{xens}[1][]{%
-  \ifprepa@xens
+% =============================================================================
+% CARTES XENS : ACTIVATION / DÉSACTIVATION
+% =============================================================================
+\newif\ifxensactif
+\ifprepa@xens
+  \xensactiftrue
+\else
+  \xensactiffalse
+\fi
+
+\newcommand{\xensactiver}{\xensactiftrue}
+\newcommand{\xensdesactiver}{\xensactiffalse}
+
+\newcommand{\xenstitle}[2]{%
+  \ifstrempty{#2}{%
+    Complément HP~--~#1%
+  }{%
+    Complément HP~--~#1~--~(#2)%
+  }%
+}
+
+% --- Définition xens ---
+\NewEnviron{definition_xens}[2][]{%
+  \ifxensactif
+    \refstepcounter{coursenv}%
     \begin{tcolorbox}[
       xensblock,
-      title={%
-        \ifstrempty{#1}{%
-          Complément HP%
-        }{%
-          Complément HP~--~#1%
-        }%
-      }
+      title={\xenstitle{Définition \thecoursenv}{#1}}%
+    ]%
+      \ifstrempty{#2}{}{\textbf{#2}~: }%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+
+% --- Théorème xens ---
+\NewEnviron{theoreme_xens}[2][]{%
+  \ifxensactif
+    \refstepcounter{coursenv}%
+    \begin{tcolorbox}[
+      xensblock,
+      title={\xenstitle{Théorème \thecoursenv}{#1}}%
+    ]%
+      \ifstrempty{#2}{}{\textbf{#2}~: }%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+
+% --- Proposition xens ---
+\NewEnviron{proposition_xens}[2][]{%
+  \ifxensactif
+    \refstepcounter{coursenv}%
+    \begin{tcolorbox}[
+      xensblock,
+      title={\xenstitle{Proposition \thecoursenv}{#1}}%
+    ]%
+      \ifstrempty{#2}{}{\textbf{#2}~: }%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+
+% --- Corollaire xens ---
+\NewEnviron{corollaire_xens}[2][]{%
+  \ifxensactif
+    \refstepcounter{coursenv}%
+    \begin{tcolorbox}[
+      xensblock,
+      title={\xenstitle{Corollaire \thecoursenv}{#1}}%
+    ]%
+      \ifstrempty{#2}{}{\textbf{#2}~: }%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+
+% --- Exemple xens ---
+\NewEnviron{exemple_xens}[1][]{%
+  \ifxensactif
+    \refstepcounter{coursenv}%
+    \begin{tcolorbox}[
+      xensblock,
+      title={\xenstitle{Exemple \thecoursenv}{#1}}%
+    ]%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+
+% --- Variantes non titrées ---
+\NewEnviron{theoreme_xensnt}[2]{%
+  \ifxensactif
+    \refstepcounter{coursenv}%
+    \begin{tcolorbox}[xensblock, title={\xenstitle{Théorème \thecoursenv}{#1}}]%
+      \ifstrempty{#2}{}{\textbf{#2}~: }%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+\NewEnviron{proposition_xensnt}[2]{%
+  \ifxensactif
+    \refstepcounter{coursenv}%
+    \begin{tcolorbox}[xensblock, title={\xenstitle{Proposition \thecoursenv}{#1}}]%
+      \ifstrempty{#2}{}{\textbf{#2}~: }%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+\NewEnviron{corollaire_xensnt}[2]{%
+  \ifxensactif
+    \refstepcounter{coursenv}%
+    \begin{tcolorbox}[xensblock, title={\xenstitle{Corollaire \thecoursenv}{#1}}]%
+      \ifstrempty{#2}{}{\textbf{#2}~: }%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+\NewEnviron{definition_xensnt}[2]{%
+  \ifxensactif
+    \refstepcounter{coursenv}%
+    \begin{tcolorbox}[xensblock, title={\xenstitle{Définition \thecoursenv}{#1}}]%
+      \ifstrempty{#2}{}{\textbf{#2}~: }%
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+
+% --- Environnement générique xens ---
+\NewEnviron{xens}[1][]{%
+  \ifxensactif
+    \begin{tcolorbox}[
+      xensblock,
+      title={\xenstitle{Complément HP}{#1}}%
     ]%
       \BODY
     \end{tcolorbox}%
@@ -562,11 +684,9 @@
   \begin{center}
     \begin{tcolorbox}[
       width=0.88\linewidth,
-      %arc=3mm,
       boxrule=1pt,
       colback=white,
       colframe=vorange!85!black,
-      %leftrule=5pt,
       top=14pt, bottom=14pt, left=18pt, right=18pt,
       shadow={2pt}{-2pt}{0pt}{black!8}
     ]
